@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./app
+    container_name: project2-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    expose:
+      - "3000"
+
+  nginx:
+    build: ./nginx
+    container_name: project2-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
